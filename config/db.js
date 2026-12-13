@@ -1,11 +1,19 @@
 const { Pool } = require('pg');
 require('dotenv').config();
 
+const connectionString = process.env.DATABASE_URL || '';
+const isLocalDb =
+  connectionString.includes('localhost') ||
+  connectionString.includes('127.0.0.1') ||
+  connectionString.includes('sslmode=disable');
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: {
-    rejectUnauthorized: false // Often required for cloud databases like Render/Railway
-  }
+  ...(isLocalDb ? {} : {
+    ssl: {
+      rejectUnauthorized: false // Often required for cloud databases like Render/Railway
+    }
+  })
 });
 
 // Test the connection immediately

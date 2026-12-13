@@ -22,7 +22,6 @@ const reportRoutes = require('./modules/reports/reports.routes');
 
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocs = require('./config/swagger');
-const { creditCard } = require('zod');
 
 const app = express();
 
