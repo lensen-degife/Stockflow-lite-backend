@@ -31,7 +31,7 @@ app.set('trust proxy', 1);
 app.use(helmet()); // Secures HTTP headers
 app.use(cors({
   origin: [
-    'https://stockflow-frontend-lac.vercel.app',
+    'https://stockflowlite.vercel.app',
     'http://localhost:5173',   
     'http://localhost:3000'
   ],
