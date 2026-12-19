@@ -1,10 +1,11 @@
 const logger = (req, res, next) => {
-  const start = Date.now();
+  const start = process.hrtime.bigint();
 
-  // res.on('finish') waits until the server has sent the response back to Postman
   res.on('finish', () => {
-    const duration = Date.now() - start;
-    console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl} - Status: ${res.statusCode} - ${duration}ms`);
+    const durationMs = Number(process.hrtime.bigint() - start) / 1e6;
+    console.log(
+      `[${new Date().toISOString()}] ${req.ip} - ${req.method} ${req.originalUrl} - Status: ${res.statusCode} - ${durationMs.toFixed(2)}ms`
+    );
   });
 
   next();

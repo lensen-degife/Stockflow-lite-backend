@@ -1,4 +1,5 @@
 require('dotenv').config();
+
 const http = require('http');
 const express = require('express');
 const helmet = require('helmet');
@@ -17,7 +18,7 @@ const warehouseRoutes = require('./modules/warehouses/warehouses.routes');
 const customerRoutes = require('./modules/customers/customers.routes');
 const inventoryRoutes = require('./modules/inventory/inventory.routes');
 const orderRoutes = require('./modules/orders/orders.routes');
-const auditRoutes = require('./modules/audit/audit.routes');
+const auditRoutes = require('./modules/auditLog/audit.routes');
 const reportRoutes = require('./modules/reports/reports.routes');
 
 const swaggerUi = require('swagger-ui-express');
@@ -37,6 +38,7 @@ app.use(cors({
   ],
   credentials: true           
 })); // Allows browser clients to access your API
+
 app.use(express.json());
 
 app.use(logger);
